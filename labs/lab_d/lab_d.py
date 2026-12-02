@@ -25,6 +25,12 @@ using the following keys:
 # Imports
 ########################################################################################
 
+import os
+import sys
+
+# Built from this file's location, so it works from any folder: in a folder nested inside
+# labs/ the relative path is [1, ../../library]; directly in labs/ it is [0, ../library].
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'library'))
 import racecar_core
 
 ########################################################################################
@@ -35,6 +41,9 @@ rc = racecar_core.create_racecar()
 
 # A queue of driving steps to execute
 # Each entry is a list containing (time remaining, speed, angle)
+# Note: these are open-loop, time-based instructions. RacecarSim v2.9.2+ controls the speed in a
+# closed loop (full speed is 4.0 m/s times max_speed) and brakes to a stop at speed 0, so times
+# tuned on an older simulator must be re-tuned on v2.9.2+ (tune on the version you are graded on).
 queue = []
 
 
@@ -87,6 +96,12 @@ def update():
     # TODO Part 1: Analyze the following code segment that executes instructions from the queue.
     # Fill in the blanks with the missing variable assignments and indicies according to the
     # behavior described by the comment below.
+
+    # The RACECAR stays still unless an instruction is running: while the queue is empty
+    # (before any button is pressed, or after the last instruction finishes), speed and
+    # angle keep these values. Do not remove these two lines.
+    speed = 0
+    angle = 0
 
     # If the queue is not empty, follow the current drive instruction
     if len(queue) > 0:

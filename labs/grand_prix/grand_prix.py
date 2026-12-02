@@ -27,6 +27,12 @@ stop on its own.
 # Imports
 ########################################################################################
 
+import os
+import sys
+
+# Built from this file's location, so it works from any folder: in a folder nested inside
+# labs/ the relative path is [1, ../../library]; directly in labs/ it is [0, ../library].
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'library'))
 import racecar_core
 
 ########################################################################################
@@ -34,6 +40,10 @@ import racecar_core
 ########################################################################################
 
 rc = racecar_core.create_racecar()
+
+# LIDAR note: scan = rc.lidar.get_samples() has len(scan) samples spread evenly over 360 degrees
+# (1080 samples, 1/3 degree apart, on the current RacecarSim and library). Compute sample indices
+# from len(scan), or use the rc_utils.get_lidar_* helpers, which take angles; never hard-code 720.
 
 # Declare any global variables here
 
