@@ -20,6 +20,12 @@ Expected Outcome: Terminal output and RACECAR movement occurs when buttons are p
 # Imports
 ########################################################################################
 
+import os
+import sys
+
+# Built from this file's location, so it works from any folder. A library already on the
+# path comes first, so the version chosen with "racecar library --select" is used.
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'library'))
 import racecar_core
 
 ########################################################################################

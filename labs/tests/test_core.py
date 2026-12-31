@@ -15,10 +15,15 @@ Purpose: A simple program which can be used to manually test racecar_core functi
 ########################################################################################
 
 import math
+import os
+import sys
 
 import cv2 as cv
 import numpy as np
 
+# Built from this file's location, so it works from any folder. A library already on the
+# path comes first, so the version chosen with "racecar library --select" is used.
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'library'))
 import racecar_core
 
 ########################################################################################
