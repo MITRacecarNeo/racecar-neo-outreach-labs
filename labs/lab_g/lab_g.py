@@ -18,6 +18,8 @@ and drive without the assistance of the user. The RACECAR drives according to th
 rules:
 - The RACECAR detects the orange cone using its color camera, and can navigate to the cone
 and park using its color camera and LIDAR sensors.
+- Supported sensors for this lab: the color camera and the LIDAR (see TODO Part 3 for why
+the depth camera is not used).
 - The RACECAR should operate on a state machine with multiple states. There should not be
 a terminal state. If there is no cone in the environment, the program should not crash.
 
@@ -29,10 +31,17 @@ Click on the screen to move the orange cone around the screen.
 # Imports
 ########################################################################################
 
+import os
+import sys
+
 import cv2 as cv
 import numpy as np
 
+# Built from this file's location, so it works from any folder: in a folder nested inside
+# labs/ the relative path is [1, ../../library]; directly in labs/ it is [0, ../library].
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'library'))
 import racecar_core
+import racecar_utils as rc_utils
 
 ########################################################################################
 # Global variables
@@ -46,6 +55,10 @@ MIN_CONTOUR_AREA = 30
 
 # TODO Part 1: Determine the HSV color threshold pairs for ORANGE
 ORANGE = _____  # The HSV range for the color ORANGE
+
+# LIDAR note: scan = rc.lidar.get_samples() has len(scan) samples spread evenly over 360 degrees
+# (1080 samples, 1/3 degree apart, on the current RacecarSim and library). Compute sample indices
+# from len(scan), or use the rc_utils.get_lidar_* helpers, which take angles; never hard-code 720.
 
 # >> Variables
 speed = 0.0  # The current speed of the car
@@ -107,9 +120,13 @@ def update():
     update_contour()
 
     # TODO Part 3: Park the car 30cm away from the closest orange cone.
-    # You may use a state machine and a combination of sensors (color camera,
-    # or LIDAR to do so). Depth camera is not allowed at this time to match the
-    # physical RACECAR Neo.
+    # You may use a state machine and a combination of sensors to do so.
+    # Supported sensors: the color camera (find the cone and its position on the screen)
+    # and the LIDAR (measure the distance to the cone). The depth camera is not used in
+    # this template: it is only taught in Chapter 8, after this lab, and the lab was
+    # written to match the sensors used on the physical RACECAR Neo. The Lab G guidelines
+    # page also lists the depth image; course staff are confirming that rule, so ask them
+    # before relying on the depth camera.
 
     # Set the speed and angle of the RACECAR after calculations have been complete
     rc.drive.set_speed_angle(speed, angle)
